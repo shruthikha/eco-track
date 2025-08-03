@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbonique - Carbon Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .hero-bg {
+            background: linear-gradient(135deg, #065f46 0%, #064e3b 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='white' fill-opacity='0.1'%3E%3Cpath d='M20 20c0-5.5-4.5-10-10-10s-10 4.5-10 10 4.5 10 10 10 10-4.5 10-10zm10 0c0-5.5-4.5-10-10-10s-10 4.5-10 10 4.5 10 10 10 10-4.5 10-10z'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dbeafe 100%);
+        }
+        .card-shadow {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .impact-low { color: #16a34a; }
+        .impact-medium { color: #ca8a04; }
+        .impact-high { color: #dc2626; }
+        .transition-all { transition: all 0.3s ease; }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .progress-bar {
+            transition: width 1s ease-in-out;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-leaf text-2xl text-green-500"></i>
+                    <span class="text-2xl font-bold text-green-600">Carbonique</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <button onclick="showTab('tracker')" id="tracker-tab" class="px-3 py-2 rounded-md bg-green-100 text-green-700 font-medium">
+                        Carbon Tracker
+                    </button>
+                    <button onclick="showTab('ecosnap')" id="ecosnap-tab" class="px-3 py-2 rounded-md text-gray-600 hover:text-green-600 font-medium">
+                        EcoSnap
+                    </button>
+                    <button onclick="showTab('wattsapp')" id="wattsapp-tab" class="px-3 py-2 rounded-md text-gray-600 hover:text-green-600 font-medium">
+                        WattsApp
+                    </button>
+                    <a href="#about" class="text-gray-600 hover:text-green-600 px-3 py-2">About</a>
+                    <a href="#contact" class="text-gray-600 hover:text-green-600 px-3 py-2">Contact</a>
+                </div>
+                
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2">
+                    <i id="menu-icon" class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+            
+            <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+                <div class="px-2 pt-2 pb-3 space-y-1">
+                    <button onclick="showTab('tracker'); toggleMobileMenu();" class="block px-3 py-2 text-gray-600 hover:text-green-600 w-full text-left">Carbon Tracker</button>
+                    <button onclick="showTab('ecosnap'); toggleMobileMenu();" class="block px-3 py-2 text-gray-600 hover:text-green-600 w-full text-left">EcoSnap</button>
+                    <button onclick="showTab('wattsapp'); toggleMobileMenu();" class="block px-3 py-2 text-gray-600 hover:text-green-600 w-full text-left">WattsApp</button>
+                    <a href="#about" class="block px-3 py-2 text-gray-600 hover:text-green-600">About</a>
+                    <a href="#contact" class="block px-3 py-2 text-gray-600 hover:text-green-600">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-bg text-white py-20 relative">
+        <div class="relative max-w-7xl mx-auto px-4 text-center z-10">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6">Carbonique</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto">Track. Reduce. Thrive.</p>
+            <p class="text-lg opacity-90 max-w-3xl mx-auto">
+                Discover the environmental impact of your daily choices and find sustainable alternatives that make a real difference.
+            </p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 py-12">
+        <!-- Carbon Tracker Tab -->
+        <div id="tracker-content" class="tab-content">
+            <!-- Search Section -->
+            <div class="bg-white rounded-2xl card-shadow p-8 mb-8">
+                <div class="text-center mb-8">
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4">
+                        <i class="fas fa-leaf text-2xl text-green-600"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Carbon Footprint Tracker</h2>
+                    <p class="text-gray-600">Enter any product to discover its environmental impact and find greener alternatives</p>
+                </div>
+                
+                <div class="max-w-2xl mx-auto">
+                    <div class="flex space-x-4">
+                        <div class="flex-1">
+                            <input
+                                type="text"
+                                id="search-input"
+                                placeholder="Enter a product (e.g., beef, car, plastic bottle, fast fashion)"
+                                class="w-full px-6 py-4 text-lg border-2 border-gray-200 rounded-xl focus:border-green-500 focus:outline-none transition-colors"
+                                onkeypress="handleEnterKey(event)"
+                            />
+                        </div>
+                        <button
+                            onclick="analyzeProduct()"
+                            class="px-8 py-4 bg-green-600 text-white rounded-xl hover:bg-green-700 transition-colors font-semibold"
+                        >
+                            <i class="fas fa-search mr-2"></i>
+                            Analyze
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results-section" class="hidden space-y-6 animate-fade-in">
+                <!-- Product Analysis -->
+                <div class="bg-white rounded-2xl card-shadow p-8">
+                    <div class="flex items-center space-x-4 mb-6">
+                        <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-chart-bar text-red-600"></i>
+                        </div>
+                        <div>
+                            <h3 id="product-name" class="text-2xl font-bold text-gray-800"></h3>
+                            <span id="product-category" class="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-r from-red-50 to-orange-50 rounded-xl p-6 mb-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 mb-1">Carbon Footprint</p>
+                                <p id="carbon-footprint" class="text-4xl font-bold"></p>
+                            </div>
+                            <div class="text-6xl opacity-20">🌍</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Green Alternatives -->
+                <div class="bg-white rounded-2xl card-shadow p-8">
+                    <div class="flex items-center space-x-4 mb-8">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-award text-green-600"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800">Sustainable Alternatives</h3>
+                    </div>
+                    
+                    <div id="alternatives-grid" class="grid md:grid-cols-3 gap-6">
+                        <!-- Alternatives will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Impact Summary -->
+                <div class="bg-gradient-to-r from-green-600 to-green-700 text-white rounded-2xl p-8">
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold mb-4">🌱 Make a Difference Today</h3>
+                        <p class="text-lg opacity-90 mb-6">
+                            By choosing the best alternative, you could reduce your carbon footprint by up to
+                            <span id="max-savings" class="font-bold text-yellow-300"></span>
+                        </p>
+                        <div class="flex justify-center space-x-6 text-sm">
+                            <div class="text-center">
+                                <div class="text-2xl font-bold">🌍</div>
+                                <div>Planet Friendly</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold">💰</div>
+                                <div>Cost Effective</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold">🚀</div>
+                                <div>Future Ready</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- EcoSnap Tab -->
+        <div id="ecosnap-content" class="tab-content hidden">
+            <div class="bg-white rounded-2xl card-shadow p-8 text-center">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4">
+                    <i class="fas fa-camera text-2xl text-green-600"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">EcoSnap</h2>
+                <p class="text-gray-600 mb-8">Upload images of your outfits, bottles, or bags to instantly get environmental impact scores. Discover the ecological footprint of your lifestyle choices and find greener alternatives.</p>
+                <div class="bg-gray-50 rounded-xl p-8 border-2 border-dashed border-gray-300">
+                    <i class="fas fa-camera text-4xl text-gray-400 mb-4"></i>
+                    <p class="text-gray-500">Feature coming soon! Upload and analyze your items instantly.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- WattsApp Tab -->
+        <div id="wattsapp-content" class="tab-content hidden">
+            <div class="bg-white rounded-2xl card-shadow p-8 text-center">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4">
+                    <i class="fas fa-bolt text-2xl text-green-600"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">WattsApp</h2>
+                <p class="text-gray-600 mb-8">Track weekly electricity usage for heavy-duty devices like ACs, geysers, and washing machines. Get insights into your energy consumption patterns and reduce your carbon footprint.</p>
+                <div class="bg-gray-50 rounded-xl p-8 border-2 border-dashed border-gray-300">
+                    <i class="fas fa-bolt text-4xl text-gray-400 mb-4"></i>
+                    <p class="text-gray-500">Feature coming soon! Monitor your energy usage and save the planet.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Tips -->
+    <div class="bg-green-600 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-8">💡 Quick Sustainability Tips</h2>
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="bg-green-700 rounded-xl p-6 hover:bg-green-800 transition-colors">
+                    <div class="text-3xl mb-3">🥗</div>
+                    <h3 class="font-semibold mb-2">Eat Local</h3>
+                    <p class="text-sm opacity-90">Choose locally sourced foods to reduce transportation emissions</p>
+                </div>
+                <div class="bg-green-700 rounded-xl p-6 hover:bg-green-800 transition-colors">
+                    <div class="text-3xl mb-3">🚲</div>
+                    <h3 class="font-semibold mb-2">Bike More</h3>
+                    <p class="text-sm opacity-90">Use bicycles or public transport for short distance travel</p>
+                </div>
+                <div class="bg-green-700 rounded-xl p-6 hover:bg-green-800 transition-colors">
+                    <div class="text-3xl mb-3">♻️</div>
+                    <h3 class="font-semibold mb-2">Reuse & Recycle</h3>
+                    <p class="text-sm opacity-90">Give products a second life before disposal</p>
+                </div>
+                <div class="bg-green-700 rounded-xl p-6 hover:bg-green-800 transition-colors">
+                    <div class="text-3xl mb-3">💡</div>
+                    <h3 class="font-semibold mb-2">Save Energy</h3>
+                    <p class="text-sm opacity-90">Switch to LED bulbs and unplug unused devices</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Product database
+        const productDatabase = {
+            'beef': {
+                name: 'Beef (1kg)',
+                carbonFootprint: 60.0,
+                unit: 'kg CO₂',
+                category: 'Food',
+                alternatives: [
+                    { name: 'Chicken (1kg)', footprint: 6.9, savings: 88 },
+                    { name: 'Plant-based protein (1kg)', footprint: 2.0, savings: 97 },
+                    { name: 'Lentils (1kg)', footprint: 0.9, savings: 98 }
+                ]
+            },
+            'car': {
+                name: 'Gasoline Car (per km)',
+                carbonFootprint: 0.21,
+                unit: 'kg CO₂',
+                category: 'Transportation',
+                alternatives: [
+                    { name: 'Electric Car (per km)', footprint: 0.05, savings: 76 },
+                    { name: 'Public Transport (per km)', footprint: 0.04, savings: 81 },
+                    { name: 'Bicycle (per km)', footprint: 0.01, savings: 95 }
+                ]
+            },
+            'plastic bottle': {
+                name: 'Plastic Water Bottle (500ml)',
+                carbonFootprint: 0.18,
+                unit: 'kg CO₂',
+                category: 'Packaging',
+                alternatives: [
+                    { name: 'Reusable Steel Bottle', footprint: 0.02, savings: 89 },
+                    { name: 'Glass Bottle (reused)', footprint: 0.05, savings: 72 },
+                    { name: 'Tap Water', footprint: 0.001, savings: 99 }
+                ]
+            },
+            'fast fashion': {
+                name: 'Fast Fashion T-shirt',
+                carbonFootprint: 8.5,
+                unit: 'kg CO₂',
+                category: 'Clothing',
+                alternatives: [
+                    { name: 'Organic Cotton T-shirt', footprint: 3.8, savings: 55 },
+                    { name: 'Second-hand T-shirt', footprint: 0.5, savings: 94 },
+                    { name: 'Hemp T-shirt', footprint: 2.1, savings: 75 }
+                ]
+            }
+        };
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.className = 'fas fa-times text-xl';
+            } else {
+                menu.classList.add('hidden');
+                icon.className = 'fas fa-bars text-xl';
+            }
+        }
+
+        // Tab switching
+        function showTab(tabName) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.add('hidden'));
+            
+            // Show selected tab
+            document.getElementById(tabName + '-content').classList.remove('hidden');
+            
+            // Update navigation
+            const navButtons = document.querySelectorAll('[id$="-tab"]');
+            navButtons.forEach(btn => {
+                btn.className = 'px-3 py-2 rounded-md text-gray-600 hover:text-green-600 font-medium';
+            });
+            
+            document.getElementById(tabName + '-tab').className = 'px-3 py-2 rounded-md bg-green-100 text-green-700 font-medium';
+        }
+
+        // Handle enter key in search
+        function handleEnterKey(event) {
+            if (event.key === 'Enter') {
+                analyzeProduct();
+            }
+        }
+
+        // Get impact color class
+        function getImpactColor(footprint) {
+            if (footprint < 1) return 'impact-low';
+            if (footprint < 10) return 'impact-medium';
+            return 'impact-high';
+        }
+
+        // Analyze product
+        function analyzeProduct() {
+            const query = document.getElementById('search-input').value.toLowerCase().trim();
+            if (!query) return;
+
+            let result = null;
+            
+            // Find matching product
+            for (const [key, product] of Object.entries(productDatabase)) {
+                if (query.includes(key) || product.name.toLowerCase().includes(query)) {
+                    result = product;
+                    break;
+                }
+            }
+            
+            // If no exact match, create a generic result
+            if (!result) {
+                result = {
+                    name: document.getElementById('search-input').value,
+                    carbonFootprint: Math.random() * 20 + 1,
+                    unit: 'kg CO₂',
+                    category: 'General',
+                    alternatives: [
+                        { name: 'Eco-friendly alternative', footprint: Math.random() * 5, savings: 70 },
+                        { name: 'Sustainable option', footprint: Math.random() * 3, savings: 85 },
+                        { name: 'Green substitute', footprint: Math.random() * 2, savings: 90 }
+                    ]
+                };
+            }
+            
+            displayResults(result);
+        }
+
+        // Display results
+        function displayResults(product) {
+            // Update product info
+            document.getElementById('product-name').textContent = product.name;
+            document.getElementById('product-category').textContent = product.category;
+            
+            const footprintElement = document.getElementById('carbon-footprint');
+            footprintElement.textContent = `${product.carbonFootprint.toFixed(2)} ${product.unit}`;
+            footprintElement.className = `text-4xl font-bold ${getImpactColor(product.carbonFootprint)}`;
+            
+            // Update alternatives
+            const alternativesGrid = document.getElementById('alternatives-grid');
+            alternativesGrid.innerHTML = '';
+            
+            product.alternatives.forEach(alt => {
+                const altDiv = document.createElement('div');
+                altDiv.className = 'bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-6 hover:shadow-lg transition-all';
+                altDiv.innerHTML = `
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-leaf text-white"></i>
+                        </div>
+                        <h4 class="font-semibold text-gray-800">${alt.name}</h4>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div>
+                            <p class="text-green-700 font-bold text-2xl">
+                                ${alt.footprint.toFixed(2)} ${product.unit}
+                            </p>
+                        </div>
+                        
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-trending-down text-green-600"></i>
+                            <span class="text-green-700 font-semibold">${alt.savings}% less impact</span>
+                        </div>
+                        
+                        <div class="w-full bg-green-200 rounded-full h-2">
+                            <div class="bg-green-600 h-2 rounded-full progress-bar" style="width: ${alt.savings}%"></div>
+                        </div>
+                    </div>
+                `;
+                alternativesGrid.appendChild(altDiv);
+            });
+            
+            // Update max savings
+            const maxSavings = Math.max(...product.alternatives.map(alt => alt.savings));
+            document.getElementById('max-savings').textContent = `${maxSavings}%`;
+            
+            // Show results
+            document.getElementById('results-section').classList.remove('hidden');
+            document.getElementById('results-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    </script>
+</body>
+</html>

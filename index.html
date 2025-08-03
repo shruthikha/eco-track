@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbonique - Track. Reduce. Thrive.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #4CAF50;
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: #4CAF50;
+        }
+
+        /* Hero Banner */
+        .hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('./main1.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(76, 175, 80, 0.15);
+            opacity: 0.7;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            font-weight: 300;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .feature-box {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.3s ease-in-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            transition: left 0.3s ease-in-out;
+            z-index: 1;
+        }
+
+        .feature-box:hover::before {
+            left: 0;
+        }
+
+        .feature-box > * {
+            position: relative;
+            z-index: 2;
+            transition: color 0.3s ease-in-out;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(76, 175, 80, 0.3);
+        }
+
+        .feature-box:hover * {
+            color: white !important;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+            color: white;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .feature-box:hover .feature-icon {
+            background: white;
+            color: #4CAF50 !important;
+        }
+
+        .feature-box h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .feature-box p {
+            color: #666;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .feature-box {
+                padding: 30px 20px;
+            }
+
+            .main-content {
+                margin: 40px auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .hero {
+                height: 50vh;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+
+        /* Loading animation for images */
+        .feature-box {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .feature-box:nth-child(1) { animation-delay: 0.1s; }
+        .feature-box:nth-child(2) { animation-delay: 0.2s; }
+        .feature-box:nth-child(3) { animation-delay: 0.3s; }
+        .feature-box:nth-child(4) { animation-delay: 0.4s; }
+        .feature-box:nth-child(5) { animation-delay: 0.5s; }
+        .feature-box:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <a href="#" class="logo">Carbonique</a>
+            <ul class="nav-menu">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Carbonique</h1>
+            <p>Track. Reduce. Thrive.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <section id="features" class="features-grid">
+            <!-- First Row -->
+            <a href="CarbonTracker.html" class="feature-box" style="text-decoration: none;">
+    <div class="feature-icon">🌱</div>
+    <h3>Carbon Tracker</h3>
+    <p>Track your carbon footprint with precision and get personalized suggestions for eco-friendly alternatives...</p>
+</a>
+
+
+           <a href="EcoSaver.html" class="feature-box" style="text-decoration: none;">
+    <div class="feature-icon">📸</div>
+    <h3>EcoSnap</h3>
+    <p>Upload images of your outfits, bottles, or bags to instantly get environmental impact scores. Discover the ecological footprint of your lifestyle choices and find greener alternatives.</p>
+</a>
+
+
+            <a href="Wattsapp.html" class="feature-box" style="text-decoration: none;">
+    <div class="feature-icon">⚡</div>
+    <h3>WattsApp</h3>
+    <p>Track weekly electricity usage for heavy-duty devices like ACs, geysers, and washing machines. Get insights into your energy consumption patterns and reduce your carbon footprint.</p>
+</a>
+
+
+            <!-- Second Row -->
+            <a href="nullWaste.html" style="text-decoration: none; color: inherit;">
+  <div class="feature-box">
+    <div class="feature-icon">🍽️</div>
+    <h3>nullWaste</h3>
+    <p>Smart food expiry platform connecting households and hostels with surplus food to nearby people or NGOs. Prevent food waste and help build a sustainable community network.</p>
+  </div>
+</a>
+
+
+            <a href="EcoEvents.html" style="text-decoration: none; color: inherit;">
+  <div class="feature-box">
+    <div class="feature-icon">🌍</div>
+    <h3>Eco Events</h3>
+    <p>Find and join environment-related workshops, webinars, and clean-up drives near you. Connect with like-minded individuals and participate in meaningful environmental activities.</p>
+  </div>
+</a>
+
+
+            <a href="greenSpace.html" style="text-decoration: none; color: inherit;">
+  <div class="feature-box">
+    <div class="feature-icon">🌳</div>
+    <h3>GreenSpace</h3>
+    <p>Discover and contribute to local green initiatives in your community. Connect with environmental projects, tree planting drives, and sustainability programs in your area.</p>
+  </div>
+</a>
+
+        </section>
+    </main>
+</body>
+</html>

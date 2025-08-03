@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenSpace - Discover Local Green Initiatives</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2d5016;
+            background: linear-gradient(135deg, #a8e6cf 0%, #88d8a3 50%, #7fcdcd 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(46, 125, 50, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2e7d32;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo::before {
+            content: "🌱";
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2d5016;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+            background: linear-gradient(45deg, #4caf50, #66bb6a);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(129, 199, 132, 0.1));
+            border-radius: 30px;
+            margin: 2rem 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #2e7d32, #4caf50, #66bb6a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: #2d5016;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #4caf50, #66bb6a);
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(76, 175, 80, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(76, 175, 80, 0.1) 0%, transparent 70%);
+            transition: all 0.5s ease;
+            opacity: 0;
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+            transform: rotate(45deg);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(76, 175, 80, 0.2);
+            border-color: #4caf50;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .feature-card h3 {
+            color: #2e7d32;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .feature-card p {
+            color: #2d5016;
+            position: relative;
+            z-index: 2;
+        }
+
+        .initiatives {
+            margin: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #2e7d32;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(45deg, #4caf50, #66bb6a);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        .initiative-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .initiative-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .initiative-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 35px rgba(76, 175, 80, 0.2);
+        }
+
+        .initiative-image {
+            height: 200px;
+            background: linear-gradient(45deg, #4caf50, #66bb6a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .initiative-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s;
+        }
+
+        .initiative-card:hover .initiative-image::before {
+            left: 100%;
+        }
+
+        .initiative-content {
+            padding: 1.5rem;
+        }
+
+        .initiative-content h4 {
+            color: #2e7d32;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .initiative-meta {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .join-btn {
+            background: linear-gradient(45deg, #4caf50, #66bb6a);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .join-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .search-section {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2rem;
+            border-radius: 20px;
+            margin: 3rem 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(76, 175, 80, 0.2);
+        }
+
+        .search-form {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-input {
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 1rem;
+            min-width: 250px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #4caf50;
+            box-shadow: 0 0 15px rgba(76, 175, 80, 0.2);
+            background: white;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid #4caf50;
+            background: transparent;
+            color: #4caf50;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: #4caf50;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background: rgba(46, 125, 50, 0.9);
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 4rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: #a5d6a7;
+        }
+
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #a5d6a7;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .search-form {
+                flex-direction: column;
+            }
+            
+            .search-input {
+                min-width: 100%;
+            }
+            
+            .modal-content {
+                margin: 10px;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transform: scale(0.8) translateY(50px);
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.show .modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-header {
+            padding: 2rem;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #4caf50, #66bb6a);
+            color: white;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .initiative-summary {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(129, 199, 132, 0.1));
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(76, 175, 80, 0.2);
+        }
+
+        .initiative-icon {
+            font-size: 3rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .initiative-details p {
+            margin: 0.5rem 0;
+            color: #2d5016;
+        }
+
+        .join-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group.error input,
+        .form-group.error select,
+        .form-group.error textarea {
+            border-color: #f44336;
+            box-shadow: 0 0 10px rgba(244, 67, 54, 0.2);
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #2d5016;
+            font-size: 1rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4caf50;
+            box-shadow: 0 0 15px rgba(76, 175, 80, 0.2);
+            background: white;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .checkbox-group {
+            flex-direction: row;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            cursor: pointer;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            display: none;
+        }
+
+        .checkmark {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #4caf50;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .checkbox-label input[type="checkbox"]:checked + .checkmark {
+            background: #4caf50;
+        }
+
+        .checkbox-label input[type="checkbox"]:checked + .checkmark::after {
+            content: '✓';
+            color: white;
+            font-weight: bold;
+        }
+
+        .terms-link {
+            color: #4caf50;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .terms-link:hover {
+            text-decoration: underline;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .cancel-btn, .submit-btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 120px;
+        }
+
+        .cancel-btn {
+            background: #f5f5f5;
+            color: #666;
+        }
+
+        .cancel-btn:hover {
+            background: #e0e0e0;
+            transform: translateY(-2px);
+        }
+
+        .submit-btn {
+            background: linear-gradient(45deg, #4caf50, #66bb6a);
+            color: white;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Success Modal Styles */
+        .success-content {
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: bounce 0.6s ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        .success-content h3 {
+            color: #2e7d32;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        .success-initiative {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(129, 199, 132, 0.1));
+            border-radius: 15px;
+            margin: 2rem 0;
+            border: 1px solid rgba(76, 175, 80, 0.2);
+        }
+
+        .success-initiative .initiative-icon {
+            font-size: 2.5rem;
+        }
+
+        .success-initiative div h4 {
+            color: #2e7d32;
+            margin-bottom: 0.5rem;
+        }
+
+        .next-steps {
+            text-align: left;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: rgba(76, 175, 80, 0.05);
+            border-radius: 15px;
+        }
+
+        .next-steps h4 {
+            color: #2e7d32;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .next-steps ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .next-steps li {
+            padding: 0.5rem 0;
+            color: #2d5016;
+            font-weight: 500;
+        }
+
+        .success-btn {
+            background: linear-gradient(45deg, #4caf50, #66bb6a);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .success-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.3);
+        }
+
+        /* Notification Styles */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            z-index: 10001;
+            transform: translateX(400px);
+            transition: all 0.3s ease;
+            border-left: 4px solid #4caf50;
+        }
+
+        .notification.error {
+            border-left-color: #f44336;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification button {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">GreenSpace</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#initiatives">Initiatives</a></li>
+                <li><a href="#community">Community</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero animate-on-scroll" id="home">
+            <h1>Discover Local Green Initiatives</h1>
+            <p>Connect with environmental projects, tree planting drives, and sustainability programs in your community</p>
+            <a href="#initiatives" class="cta-button">Explore Initiatives</a>
+        </section>
+
+        <section class="search-section animate-on-scroll">
+            <div class="search-form">
+                <input type="text" class="search-input" placeholder="Search initiatives by location or type..." id="searchInput">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="tree-planting">Tree Planting</button>
+                <button class="filter-btn" data-filter="cleanup">Cleanup</button>
+                <button class="filter-btn" data-filter="sustainability">Sustainability</button>
+                <button class="filter-btn" data-filter="education">Education</button>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="feature-card animate-on-scroll">
+                <span class="feature-icon">🌳</span>
+                <h3>Tree Planting Drives</h3>
+                <p>Join local reforestation efforts and help plant trees in parks, schools, and urban areas. Make a lasting impact on your community's green cover.</p>
+            </div>
+            <div class="feature-card animate-on-scroll">
+                <span class="feature-icon">♻️</span>
+                <h3>Sustainability Programs</h3>
+                <p>Participate in recycling initiatives, waste reduction programs, and sustainable living workshops that promote eco-friendly practices.</p>
+            </div>
+            <div class="feature-card animate-on-scroll">
+                <span class="feature-icon">🌍</span>
+                <h3>Community Gardens</h3>
+                <p>Connect with local gardening groups, learn organic farming techniques, and contribute to food security in your neighborhood.</p>
+            </div>
+        </section>
+
+        <section class="initiatives" id="initiatives">
+            <h2 class="section-title animate-on-scroll">Active Initiatives</h2>
+            <div class="initiative-grid" id="initiativeGrid">
+                <!-- Initiatives will be populated by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#home">Home</a>
+                    <a href="#initiatives">Find Initiatives</a>
+                    <a href="#community">Join Community</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Get Involved</h4>
+                    <a href="#">Start an Initiative</a>
+                    <a href="#">Volunteer</a>
+                    <a href="#">Donate</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <a href="#">Newsletter</a>
+                    <a href="#">Social Media</a>
+                    <a href="#">Contact Us</a>
+                </div>
+            </div>
+            <p>&copy; 2025 GreenSpace. Growing communities, one initiative at a time.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sample data for initiatives
+        const initiatives = [
+            {
+                id: 1,
+                title: "Urban Forest Expansion",
+                location: "Central Park District",
+                date: "Aug 15, 2025",
+                participants: 45,
+                type: "tree-planting",
+                icon: "🌲",
+                description: "Help us plant 500 native trees to expand the urban forest canopy."
+            },
+            {
+                id: 2,
+                title: "River Cleanup Drive",
+                location: "Riverside Community",
+                date: "Aug 10, 2025",
+                participants: 32,
+                type: "cleanup",
+                icon: "🏞️",
+                description: "Join our monthly river cleanup to protect aquatic ecosystems."
+            },
+            {
+                id: 3,
+                title: "Solar Energy Workshop",
+                location: "Community Center",
+                date: "Aug 20, 2025",
+                participants: 28,
+                type: "sustainability",
+                icon: "☀️",
+                description: "Learn about residential solar installation and energy conservation."
+            },
+            {
+                id: 4,
+                title: "School Garden Project",
+                location: "Greenwood Elementary",
+                date: "Aug 25, 2025",
+                participants: 18,
+                type: "education",
+                icon: "🌱",
+                description: "Help establish organic gardens in local schools and teach kids about sustainable agriculture."
+            },
+            {
+                id: 5,
+                title: "Pollinator Garden Creation",
+                location: "Meadowbrook Park",
+                date: "Aug 30, 2025",
+                participants: 22,
+                type: "tree-planting",
+                icon: "🦋",
+                description: "Create native plant gardens to support local bee and butterfly populations."
+            },
+            {
+                id: 6,
+                title: "Zero Waste Challenge",
+                location: "Downtown District",
+                date: "Sep 5, 2025",
+                participants: 67,
+                type: "sustainability",
+                icon: "🗂️",
+                description: "Month-long challenge to reduce household waste and promote circular economy practices."
+            }
+        ];
+
+        let currentFilter = 'all';
+        let filteredInitiatives = initiatives;
+
+        function renderInitiatives(initiativesToRender) {
+            const grid = document.getElementById('initiativeGrid');
+            grid.innerHTML = '';
+            
+            initiativesToRender.forEach((initiative, index) => {
+                const card = document.createElement('div');
+                card.className = 'initiative-card animate-on-scroll';
+                card.style.animationDelay = `${index * 0.1}s`;
+                
+                card.innerHTML = `
+                    <div class="initiative-image">
+                        ${initiative.icon}
+                    </div>
+                    <div class="initiative-content">
+                        <h4>${initiative.title}</h4>
+                        <div class="initiative-meta">
+                            <span>📍 ${initiative.location}</span>
+                            <span>📅 ${initiative.date}</span>
+                            <span>👥 ${initiative.participants} joined</span>
+                        </div>
+                        <p>${initiative.description}</p>
+                        <button class="join-btn" onclick="joinInitiative(${initiative.id})">
+                            Join Initiative
+                        </button>
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+            
+            // Re-trigger scroll animations for new elements
+            setTimeout(observeElements, 100);
+        }
+
+        function filterInitiatives(type) {
+            currentFilter = type;
+            if (type === 'all') {
+                filteredInitiatives = initiatives;
+            } else {
+                filteredInitiatives = initiatives.filter(initiative => initiative.type === type);
+            }
+            renderInitiatives(filteredInitiatives);
+        }
+
+        function searchInitiatives(query) {
+            const searchTerm = query.toLowerCase();
+            let searchResults;
+            
+            if (currentFilter === 'all') {
+                searchResults = initiatives;
+            } else {
+                searchResults = initiatives.filter(initiative => initiative.type === currentFilter);
+            }
+            
+            if (searchTerm) {
+                searchResults = searchResults.filter(initiative => 
+                    initiative.title.toLowerCase().includes(searchTerm) ||
+                    initiative.location.toLowerCase().includes(searchTerm) ||
+                    initiative.description.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            renderInitiatives(searchResults);
+        }
+
+        function joinInitiative(id) {
+            const initiative = initiatives.find(init => init.id === id);
+            if (initiative) {
+                showJoinModal(initiative);
+            }
+        }
+
+        function showJoinModal(initiative) {
+            const modal = document.createElement('div');
+            modal.className = 'modal-overlay';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Join Initiative: ${initiative.title}</h3>
+                        <button class="close-btn" onclick="closeModal()">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="initiative-summary">
+                            <div class="initiative-icon">${initiative.icon}</div>
+                            <div class="initiative-details">
+                                <p><strong>📍 Location:</strong> ${initiative.location}</p>
+                                <p><strong>📅 Date:</strong> ${initiative.date}</p>
+                                <p><strong>👥 Current Participants:</strong> ${initiative.participants}</p>
+                            </div>
+                        </div>
+                        
+                        <form id="joinForm" class="join-form">
+                            <div class="form-group">
+                                <label for="fullName">Full Name *</label>
+                                <input type="text" id="fullName" name="fullName" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="age">Age *</label>
+                                <select id="age" name="age" required>
+                                    <option value="">Select Age Range</option>
+                                    <option value="under-18">Under 18</option>
+                                    <option value="18-25">18-25</option>
+                                    <option value="26-35">26-35</option>
+                                    <option value="36-50">36-50</option>
+                                    <option value="over-50">Over 50</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="experience">Previous Environmental Experience</label>
+                                <select id="experience" name="experience">
+                                    <option value="">Select Experience Level</option>
+                                    <option value="none">No prior experience</option>
+                                    <option value="beginner">Beginner (1-2 events)</option>
+                                    <option value="intermediate">Intermediate (3-10 events)</option>
+                                    <option value="experienced">Experienced (10+ events)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="motivation">Why do you want to join? (Optional)</label>
+                                <textarea id="motivation" name="motivation" rows="3" placeholder="Share your motivation for joining this initiative..."></textarea>
+                            </div>
+                            
+                            <div class="form-group checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="newsletter" name="newsletter">
+                                    <span class="checkmark"></span>
+                                    Subscribe to our environmental newsletter
+                                </label>
+                            </div>
+                            
+                            <div class="form-group checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="updates" name="updates">
+                                    <span class="checkmark"></span>
+                                    Receive updates about similar initiatives
+                                </label>
+                            </div>
+                            
+                            <div class="form-group checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="terms" name="terms" required>
+                                    <span class="checkmark"></span>
+                                    I agree to the <a href="#" class="terms-link">Terms & Conditions</a> and <a href="#" class="terms-link">Privacy Policy</a> *
+                                </label>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="cancel-btn" onclick="closeModal()">Cancel</button>
+                                <button type="submit" class="submit-btn">Join Initiative</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Add event listener for form submission
+            document.getElementById('joinForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                submitJoinForm(initiative);
+            });
+            
+            // Add click outside to close
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+            
+            // Animate modal in
+            setTimeout(() => {
+                modal.classList.add('show');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.querySelector('.modal-overlay');
+            if (modal) {
+                modal.classList.remove('show');
+                setTimeout(() => {
+                    document.body.removeChild(modal);
+                }, 300);
+            }
+        }
+
+        function submitJoinForm(initiative) {
+            const form = document.getElementById('joinForm');
+            const formData = new FormData(form);
+            
+            // Validate required fields
+            const requiredFields = ['fullName', 'email', 'phone', 'age', 'terms'];
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                const input = form.querySelector(`[name="${field}"]`);
+                const value = field === 'terms' ? input.checked : formData.get(field);
+                
+                if (!value) {
+                    isValid = false;
+                    input.closest('.form-group').classList.add('error');
+                } else {
+                    input.closest('.form-group').classList.remove('error');
+                }
+            });
+            
+            if (!isValid) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            // Show loading state
+            const submitBtn = form.querySelector('.submit-btn');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Submitting...';
+            submitBtn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Collect form data
+                const userData = {
+                    initiativeId: initiative.id,
+                    fullName: formData.get('fullName'),
+                    email: formData.get('email'),
+                    phone: formData.get('phone'),
+                    age: formData.get('age'),
+                    experience: formData.get('experience'),
+                    motivation: formData.get('motivation'),
+                    newsletter: formData.get('newsletter') === 'on',
+                    updates: formData.get('updates') === 'on',
+                    joinedAt: new Date().toISOString()
+                };
+                
+                // Store user data (in real app, this would go to a database)
+                const existingData = JSON.parse(localStorage.getItem('greenspace_registrations') || '[]');
+                existingData.push(userData);
+                localStorage.setItem('greenspace_registrations', JSON.stringify(existingData));
+                
+                // Update initiative participant count
+                initiative.participants += 1;
+                
+                // Show success message
+                showConfirmationModal(initiative, userData);
+                closeModal();
+                
+                // Re-render initiatives to update participant count
+                renderInitiatives(filteredInitiatives);
+                
+            }, 1500);
+        }
+
+        function showConfirmationModal(initiative, userData) {
+            const modal = document.createElement('div');
+            modal.className = 'modal-overlay confirmation-modal';
+            modal.innerHTML = `
+                <div class="modal-content success-content">
+                    <div class="success-icon">✅</div>
+                    <h3>Registration Successful!</h3>
+                    <p>Thank you, <strong>${userData.fullName}</strong>! You've successfully joined:</p>
+                    <div class="success-initiative">
+                        <div class="initiative-icon">${initiative.icon}</div>
+                        <div>
+                            <h4>${initiative.title}</h4>
+                            <p>📍 ${initiative.location} • 📅 ${initiative.date}</p>
+                        </div>
+                    </div>
+                    <div class="next-steps">
+                        <h4>What's Next?</h4>
+                        <ul>
+                            <li>📧 Check your email for confirmation details</li>
+                            <li>📅 Add the event to your calendar</li>
+                            <li>👥 Connect with other participants</li>
+                            <li>🎒 Prepare any recommended supplies</li>
+                        </ul>
+                    </div>
+                    <button class="success-btn" onclick="closeModal()">Got it!</button>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Add click outside to close
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+            
+            // Animate modal in
+            setTimeout(() => {
+                modal.classList.add('show');
+            }, 10);
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <span>${message}</span>
+                <button onclick="this.parentElement.remove()">&times;</button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 10);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Render initial initiatives
+            renderInitiatives(initiatives);
+            
+            // Filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    filterInitiatives(this.dataset.filter);
+                });
+            });
+            
+            // Search input
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', function() {
+                searchInitiatives(this.value);
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+
+        // Scroll animations
+        function observeElements() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            document.querySelectorAll('.animate-on-scroll').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Initialize scroll animations
+        document.addEventListener('DOMContentLoaded', observeElements);
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 2px 30px rgba(46, 125, 50, 0.15)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.boxShadow = '0 2px 20px rgba(46, 125, 50, 0.1)';
+            }
+        });
+
+        // Add some interactivity to the hero section
+        document.querySelector('.hero').addEventListener('mousemove', function(e) {
+            const rect = this.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            const rotateX = (y - centerY) / 20;
+            const rotateY = (centerX - x) / 20;
+            
+            this.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+
+        document.querySelector('.hero').addEventListener('mouseleave', function() {
+            this.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+        });
+    </script>
+</body>
+</html>

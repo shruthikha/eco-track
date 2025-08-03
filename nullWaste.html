@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodShare - Smart Food Expiry Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .impact-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #22c55e;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        .interface-selector {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .interface-btn {
+            padding: 20px 40px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .donate-btn {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: white;
+            box-shadow: 0 8px 25px rgba(34, 197, 94, 0.3);
+        }
+
+        .donate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(34, 197, 94, 0.4);
+        }
+
+        .receive-btn {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        .receive-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(59, 130, 246, 0.4);
+        }
+
+        .interface {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .interface.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #22c55e;
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(34, 197, 94, 0.3);
+        }
+
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .food-card {
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+
+        .food-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .food-card h3 {
+            color: #22c55e;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .food-detail {
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .food-detail strong {
+            color: #374151;
+        }
+
+        .food-detail span {
+            color: #6b7280;
+        }
+
+        .request-btn {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .request-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .request-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #22c55e;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(34, 197, 94, 0.3);
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .back-btn {
+            background: #6b7280;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: background 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #4b5563;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .available {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .requested {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .unavailable {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .requests-panel {
+            background: #f8fafc;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .request-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .confirm-btn {
+            background: #22c55e;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .confirm-btn:hover {
+            background: #16a34a;
+        }
+
+        @media (max-width: 768px) {
+            .interface-selector {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .interface-btn {
+                width: 250px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌱 FoodShare</h1>
+            <p>Smart Food Expiry Platform - Building Sustainable Communities</p>
+        </div>
+
+        <div class="impact-stats" id="impactStats">
+            <div class="stat-card">
+                <div class="stat-number" id="foodSaved">0</div>
+                <div class="stat-label">Kg Food Saved Today</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="carbonSaved">0</div>
+                <div class="stat-label">Kg CO₂ Prevented</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalDonations">0</div>
+                <div class="stat-label">Donations Today</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="communitiesHelped">0</div>
+                <div class="stat-label">Communities Helped</div>
+            </div>
+        </div>
+
+        <div class="interface-selector" id="interfaceSelector">
+            <button class="interface-btn donate-btn" onclick="showDonateInterface()">
+                🍽️ Donate Food
+            </button>
+            <button class="interface-btn receive-btn" onclick="showReceiveInterface()">
+                🤝 Receive Food
+            </button>
+        </div>
+
+        <!-- Donate Interface -->
+        <div class="interface" id="donateInterface">
+            <button class="back-btn" onclick="showHome()">← Back to Home</button>
+            <h2 style="color: #22c55e; margin-bottom: 30px; font-size: 2rem;">Donate Food</h2>
+            
+            <form id="donateForm">
+                <div class="form-group">
+                    <label for="foodName">Food Item Name</label>
+                    <input type="text" id="foodName" required placeholder="e.g., Rice, Vegetables, Bread">
+                </div>
+                
+                <div class="form-group">
+                    <label for="quantity">Quantity (in kg)</label>
+                    <input type="number" id="quantity" step="0.1" required placeholder="e.g., 2.5">
+                </div>
+                
+                <div class="form-group">
+                    <label for="expiryDate">Expiry Date</label>
+                    <input type="date" id="expiryDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="foodType">Food Type</label>
+                    <select id="foodType" required>
+                        <option value="">Select food type</option>
+                        <option value="Cooked Food">Cooked Food</option>
+                        <option value="Raw Ingredients">Raw Ingredients</option>
+                        <option value="Packaged Food">Packaged Food</option>
+                        <option value="Fruits & Vegetables">Fruits & Vegetables</option>
+                        <option value="Dairy Products">Dairy Products</option>
+                        <option value="Bakery Items">Bakery Items</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="location">Your Location</label>
+                    <input type="text" id="location" required placeholder="e.g., Anna Nagar, Chennai">
+                </div>
+                
+                <div class="form-group">
+                    <label for="contactName">Contact Name</label>
+                    <input type="text" id="contactName" required placeholder="Your name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="contactPhone">Contact Phone</label>
+                    <input type="tel" id="contactPhone" required placeholder="Your phone number">
+                </div>
+                
+                <div class="form-group">
+                    <label for="additionalNotes">Additional Notes (Optional)</label>
+                    <textarea id="additionalNotes" rows="3" placeholder="Any special instructions or details..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">🍽️ List Food for Donation</button>
+            </form>
+
+            <div class="requests-panel" id="requestsPanel" style="display: none;">
+                <h3 style="color: #3b82f6; margin-bottom: 20px;">📬 Incoming Requests</h3>
+                <div id="requestsList"></div>
+            </div>
+        </div>
+
+        <!-- Receive Interface -->
+        <div class="interface" id="receiveInterface">
+            <button class="back-btn" onclick="showHome()">← Back to Home</button>
+            <h2 style="color: #3b82f6; margin-bottom: 30px; font-size: 2rem;">Available Food</h2>
+            
+            <div class="form-group">
+                <label for="searchLocation">Search by Location</label>
+                <input type="text" id="searchLocation" placeholder="Enter location to find nearby food..." oninput="filterFood()">
+            </div>
+            
+            <div class="form-group">
+                <label for="filterType">Filter by Food Type</label>
+                <select id="filterType" onchange="filterFood()">
+                    <option value="">All Types</option>
+                    <option value="Cooked Food">Cooked Food</option>
+                    <option value="Raw Ingredients">Raw Ingredients</option>
+                    <option value="Packaged Food">Packaged Food</option>
+                    <option value="Fruits & Vegetables">Fruits & Vegetables</option>
+                    <option value="Dairy Products">Dairy Products</option>
+                    <option value="Bakery Items">Bakery Items</option>
+                </select>
+            </div>
+            
+            <div class="food-grid" id="foodGrid">
+                <div style="text-align: center; grid-column: 1/-1; padding: 40px; color: #6b7280;">
+                    <h3>No food donations available yet</h3>
+                    <p>Be the first to donate and help your community!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script>
+        // Global data storage
+        let foodDonations = [];
+        let foodRequests = [];
+        let dailyStats = {
+            foodSaved: 0,
+            carbonSaved: 0,
+            totalDonations: 0,
+            communitiesHelped: 0
+        };
+
+        // Initialize the application
+        function init() {
+            updateStats();
+            setMinDate();
+        }
+
+        // Set minimum date to today
+        function setMinDate() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('expiryDate').min = today;
+        }
+
+        // Show home interface
+        function showHome() {
+            document.getElementById('interfaceSelector').style.display = 'flex';
+            document.getElementById('donateInterface').classList.remove('active');
+            document.getElementById('receiveInterface').classList.remove('active');
+        }
+
+        // Show donate interface
+        function showDonateInterface() {
+            document.getElementById('interfaceSelector').style.display = 'none';
+            document.getElementById('donateInterface').classList.add('active');
+            document.getElementById('receiveInterface').classList.remove('active');
+            updateRequestsPanel();
+        }
+
+        // Show donation preview
+        function showDonationPreview(formData) {
+            const previewHtml = `
+                <div style="background: #f0fdf4; border: 2px solid #22c55e; border-radius: 10px; padding: 15px; margin-top: 20px;">
+                    <h4 style="color: #22c55e; margin-bottom: 10px;">✅ Item Added Successfully!</h4>
+                    <p><strong>${formData.foodName}</strong> (${formData.quantity}kg) in <strong>${formData.location}</strong></p>
+                    <p style="font-size: 0.9rem; color: #666; margin-top: 5px;">This item is now visible in the receiving interface! 🔄</p>
+                </div>
+            `;
+            
+            // Add preview after the form
+            const form = document.getElementById('donateForm');
+            const existingPreview = document.getElementById('donationPreview');
+            
+            if (existingPreview) {
+                existingPreview.remove();
+            }
+            
+            const previewDiv = document.createElement('div');
+            previewDiv.id = 'donationPreview';
+            previewDiv.innerHTML = previewHtml;
+            form.insertAdjacentElement('afterend', previewDiv);
+            
+            // Remove preview after 5 seconds
+            setTimeout(() => {
+                if (document.getElementById('donationPreview')) {
+                    document.getElementById('donationPreview').remove();
+                }
+            }, 5000);
+        }
+
+        // Show interface transition with data count
+        function showReceiveInterface() {
+            document.getElementById('interfaceSelector').style.display = 'none';
+            document.getElementById('receiveInterface').classList.add('active');
+            document.getElementById('donateInterface').classList.remove('active');
+            displayFoodItems();
+            
+            // Show data sync notification
+            const availableCount = foodDonations.filter(item => item.status === 'available').length;
+            if (availableCount > 0) {
+                showNotification(`📊 Showing ${availableCount} food item(s) from donation interface!`);
+            }
+        }
+
+        // Handle donate form submission
+        document.getElementById('donateForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                id: Date.now(),
+                foodName: document.getElementById('foodName').value,
+                quantity: parseFloat(document.getElementById('quantity').value),
+                expiryDate: document.getElementById('expiryDate').value,
+                foodType: document.getElementById('foodType').value,
+                location: document.getElementById('location').value,
+                contactName: document.getElementById('contactName').value,
+                contactPhone: document.getElementById('contactPhone').value,
+                additionalNotes: document.getElementById('additionalNotes').value,
+                status: 'available',
+                datePosted: new Date().toISOString().split('T')[0],
+                requests: []
+            };
+            
+            foodDonations.push(formData);
+            
+            // Update stats
+            dailyStats.foodSaved += formData.quantity;
+            dailyStats.carbonSaved += Math.round(formData.quantity * 2.5); // Approximate CO2 saved per kg
+            dailyStats.totalDonations += 1;
+            dailyStats.communitiesHelped = new Set(foodDonations.map(item => item.location)).size;
+            
+            updateStats();
+            
+            // Show success notification with data sync confirmation
+            showNotification(`✅ ${formData.foodName} listed successfully! Now available in receiving interface. 🔄`);
+            
+            // Display the newly added item immediately if in receiving interface
+            if (document.getElementById('receiveInterface').classList.contains('active')) {
+                displayFoodItems();
+            }
+            
+            this.reset();
+            setMinDate();
+            
+            // Show quick preview of what was added
+            showDonationPreview(formData);
+        });
+
+        // Display food items in receive interface
+        function displayFoodItems() {
+            const foodGrid = document.getElementById('foodGrid');
+            const availableFood = foodDonations.filter(item => item.status === 'available');
+            
+            if (availableFood.length === 0) {
+                foodGrid.innerHTML = `
+                    <div style="text-align: center; grid-column: 1/-1; padding: 40px; color: #6b7280;">
+                        <h3>No food donations available yet</h3>
+                        <p>Be the first to donate and help your community!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            foodGrid.innerHTML = availableFood.map(item => `
+                <div class="food-card">
+                    <h3>${item.foodName}</h3>
+                    <div class="food-detail">
+                        <strong>Quantity:</strong>
+                        <span>${item.quantity} kg</span>
+                    </div>
+                    <div class="food-detail">
+                        <strong>Type:</strong>
+                        <span>${item.foodType}</span>
+                    </div>
+                    <div class="food-detail">
+                        <strong>Expiry:</strong>
+                        <span>${formatDate(item.expiryDate)}</span>
+                    </div>
+                    <div class="food-detail">
+                        <strong>Location:</strong>
+                        <span>${item.location}</span>
+                    </div>
+                    <div class="food-detail">
+                        <strong>Contact:</strong>
+                        <span>${item.contactName}</span>
+                    </div>
+                    ${item.additionalNotes ? `
+                        <div class="food-detail" style="margin-top: 10px;">
+                            <strong>Notes:</strong>
+                            <span style="font-style: italic;">${item.additionalNotes}</span>
+                        </div>
+                    ` : ''}
+                    <div style="margin-top: 15px;">
+                        <span class="status-badge ${item.status}">${item.status.toUpperCase()}</span>
+                    </div>
+                    <button class="request-btn" onclick="requestFood(${item.id})" 
+                            ${item.status !== 'available' ? 'disabled' : ''}>
+                        ${item.status === 'available' ? '🤝 Request This Food' : '⏳ Already Requested'}
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Request food function
+        function requestFood(foodId) {
+            const requesterName = prompt('Please enter your name:');
+            const requesterPhone = prompt('Please enter your phone number:');
+            const requesterLocation = prompt('Please enter your location:');
+            
+            if (!requesterName || !requesterPhone || !requesterLocation) {
+                showNotification('All fields are required to make a request!', 'error');
+                return;
+            }
+            
+            const foodItem = foodDonations.find(item => item.id === foodId);
+            if (foodItem) {
+                const request = {
+                    id: Date.now(),
+                    foodId: foodId,
+                    requesterName: requesterName,
+                    requesterPhone: requesterPhone,
+                    requesterLocation: requesterLocation,
+                    timestamp: new Date().toISOString(),
+                    status: 'pending'
+                };
+                
+                foodItem.requests.push(request);
+                foodItem.status = 'requested';
+                
+                showNotification(`🔄 Request sent to ${foodItem.contactName}! Data synced to donation interface. 📱`);
+                displayFoodItems();
+                updateRequestsPanel();
+                
+                // Show immediate feedback about data sync
+                setTimeout(() => {
+                    showNotification(`📊 Donation interface updated with your request!`);
+                }, 2000);
+            }
+        }
+
+        // Update requests panel in donate interface
+        function updateRequestsPanel() {
+            const requestsPanel = document.getElementById('requestsPanel');
+            const requestsList = document.getElementById('requestsList');
+            
+            const allRequests = [];
+            foodDonations.forEach(donation => {
+                if (donation.requests && donation.requests.length > 0) {
+                    donation.requests.forEach(request => {
+                        if (request.status === 'pending') {
+                            allRequests.push({
+                                ...request,
+                                foodName: donation.foodName,
+                                quantity: donation.quantity
+                            });
+                        }
+                    });
+                }
+            });
+            
+            if (allRequests.length === 0) {
+                requestsPanel.style.display = 'none';
+                return;
+            }
+            
+            requestsPanel.style.display = 'block';
+            requestsList.innerHTML = allRequests.map(request => `
+                <div class="request-item">
+                    <div>
+                        <strong>${request.requesterName}</strong> wants <strong>${request.foodName}</strong> (${request.quantity}kg)<br>
+                        <small>📍 ${request.requesterLocation} • 📞 ${request.requesterPhone}</small><br>
+                        <small>🕒 ${formatDateTime(request.timestamp)}</small>
+                    </div>
+                    <button class="confirm-btn" onclick="confirmRequest(${request.id}, ${request.foodId})">
+                        ✅ Confirm Pickup
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Confirm request and mark as unavailable
+        function confirmRequest(requestId, foodId) {
+            const foodItem = foodDonations.find(item => item.id === foodId);
+            if (foodItem) {
+                foodItem.status = 'unavailable';
+                const request = foodItem.requests.find(r => r.id === requestId);
+                if (request) {
+                    request.status = 'confirmed';
+                }
+                
+                showNotification('Pickup confirmed! Food marked as unavailable. 🎉');
+                updateRequestsPanel();
+                displayFoodItems();
+            }
+        }
+
+        // Filter food function
+        function filterFood() {
+            const searchLocation = document.getElementById('searchLocation').value.toLowerCase();
+            const filterType = document.getElementById('filterType').value;
+            
+            const filteredFood = foodDonations.filter(item => {
+                const matchLocation = !searchLocation || item.location.toLowerCase().includes(searchLocation);
+                const matchType = !filterType || item.foodType === filterType;
+                const isAvailable = item.status === 'available';
+                
+                return matchLocation && matchType && isAvailable;
+            });
+            
+            const foodGrid = document.getElementById('foodGrid');
+            
+            if (filteredFood.length === 0) {
+                foodGrid.innerHTML = `
+                    <div style="text-align: center; grid-column: 1/-1; padding: 40px; color: #6b7280;">
+                        <h3>No food items match your criteria</h3>
+                        <p>Try adjusting your search filters</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Use the same display logic but with filtered data
+            foodGrid.innerHTML = filteredFood.map(item => `
+                <div class="food-card">
+                    <h3>${item.foodName}</h3>
+                    <div class="food-detail">
+                        <strong>Quantity:</strong>
+                        <span>${item.quantity} kg</span>
+                    </div>
+                    <div class="food-detail">
+                        <strong>Type:</strong>
+                        <span>${item.foodType}</span>
+                    </div>
+                    <div class="food-detail">
+                        <strong>Expiry:</strong>
+                        <span>${formatDate(item.expiryDate)}</span>
+                    </div>
+                    <div class="food-detail">
+                        <strong>Location:</strong>
+                        <span>${item.location}</span>
+                    </div>
+                    <div class="food-detail">
+                        <strong>Contact:</strong>
+                        <span>${item.contactName}</span>
+                    </div>
+                    ${item.additionalNotes ? `
+                        <div class="food-detail" style="margin-top: 10px;">
+                            <strong>Notes:</strong>
+                            <span style="font-style: italic;">${item.additionalNotes}</span>
+                        </div>
+                    ` : ''}
+                    <div style="margin-top: 15px;">
+                        <span class="status-badge ${item.status}">${item.status.toUpperCase()}</span>
+                    </div>
+                    <button class="request-btn" onclick="requestFood(${item.id})" 
+                            ${item.status !== 'available' ? 'disabled' : ''}>
+                        ${item.status === 'available' ? '🤝 Request This Food' : '⏳ Already Requested'}
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Update statistics display
+        function updateStats() {
+            document.getElementById('foodSaved').textContent = dailyStats.foodSaved.toFixed(1);
+            document.getElementById('carbonSaved').textContent = dailyStats.carbonSaved;
+            document.getElementById('totalDonations').textContent = dailyStats.totalDonations;
+            document.getElementById('communitiesHelped').textContent = dailyStats.communitiesHelped;
+        }
+
+        // Show notification
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.style.background = type === 'error' ? '#ef4444' : '#22c55e';
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Utility functions
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric' 
+            });
+        }
+
+        function formatDateTime(isoString) {
+            const date = new Date(isoString);
+            return date.toLocaleString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        // Initialize the application
+        init();
+    </script>
+</body>
+</html>
